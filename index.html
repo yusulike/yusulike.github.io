@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>WindyFlow Apps · SmartGlass Scanner</title>
+  <title>WindyFlow Apps · Starlight Radio &amp; SmartGlass Scanner</title>
   <style>
     body {
       margin: 0;
@@ -16,18 +16,26 @@
       padding: 24px;
     }
     .card {
-      max-width: 560px;
+      max-width: 600px;
       width: 100%;
       background: #ffffff;
       border: 1px solid #d4d8cf;
       padding: 32px;
+      box-sizing: border-box;
     }
     h1 { margin: 0 0 8px; font-size: 24px; }
-    p { margin: 0 0 20px; color: #475259; line-height: 1.65; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .subtitle { margin: 0 0 24px; color: #475259; line-height: 1.6; font-size: 15px; }
+    .app {
+      padding: 20px 0;
+      border-top: 1px solid #e4e7e0;
+    }
+    .app:last-child { padding-bottom: 0; }
+    h2 { margin: 0 0 6px; font-size: 18px; }
+    .app p { margin: 0 0 14px; color: #475259; line-height: 1.6; font-size: 14px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
     a {
       display: inline-block;
-      padding: 10px 16px;
+      padding: 9px 15px;
       text-decoration: none;
       font-weight: 700;
       font-size: 14px;
@@ -40,11 +48,26 @@
 <body>
   <main class="card">
     <h1>WindyFlow Apps</h1>
-    <p>스마트글래스 스캐너 (SmartGlass Scanner) 공식 안내 페이지 및 개인정보처리방침 호스팅 저장소입니다.</p>
-    <div class="links">
-      <a class="primary" href="smartglass-scanner/">스마트글래스 스캐너 안내</a>
-      <a href="smartglass-scanner/privacy.html">개인정보처리방침 (Privacy Policy)</a>
-    </div>
+    <p class="subtitle">WindyFlow 앱 공식 안내 페이지 및 개인정보처리방침 호스팅 페이지입니다.</p>
+
+    <section class="app">
+      <h2>별빛라디오 (Starlight Radio)</h2>
+      <p>실시간 낮·밤 3D 지구본을 돌려 전 세계 인터넷 라디오를 감상하고 여권 스탬프를 모으는 글로벌 라디오 앱입니다.</p>
+      <div class="links">
+        <a class="primary" href="radio-traveler-pages/">별빛라디오 안내</a>
+        <a href="https://play.google.com/store/apps/details?id=com.windyflow.starlight" target="_blank" rel="noopener">Google Play</a>
+        <a href="radio-traveler-pages/privacy.html">개인정보처리방침 (Privacy Policy)</a>
+      </div>
+    </section>
+
+    <section class="app">
+      <h2>스마트글래스 스캐너 (SmartGlass Scanner)</h2>
+      <p>스마트글래스 스캐너 공식 안내 페이지 및 개인정보처리방침입니다.</p>
+      <div class="links">
+        <a class="primary" href="smartglass-scanner/">스마트글래스 스캐너 안내</a>
+        <a href="smartglass-scanner/privacy.html">개인정보처리방침 (Privacy Policy)</a>
+      </div>
+    </section>
   </main>
 </body>
 </html>
