@@ -1,74 +1,389 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>WindyFlow Apps · Starlight Radio &amp; SmartGlass Scanner</title>
+  <title>WindyFlow Apps</title>
+  <meta name="description" content="Native Android apps crafted by WindyFlow — Starlight Radio and SmartGlass Scanner." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
   <style>
+    :root {
+      --ground: #f5f6f3;
+      --plate: #ffffff;
+      --ink: #14191e;
+      --muted: #4b5563;
+      --subtle: #6b7280;
+      --line: #d8ddd4;
+      --line-soft: #e9ece6;
+      --accent-soft: #f0f2ed;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --sans: "Noto Sans KR", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: "Noto Sans KR", system-ui, -apple-system, sans-serif;
-      background: #f5f6f3;
-      color: #14191e;
+      font-family: var(--sans);
+      background: var(--ground);
+      color: var(--ink);
       display: grid;
       place-items: center;
       min-height: 100vh;
-      padding: 24px;
+      padding: 28px 18px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
     }
+
+    [data-lang="en"] [data-copy="ko"] { display: none; }
+    [data-lang="ko"] [data-copy="en"] { display: none; }
+
     .card {
-      max-width: 600px;
+      max-width: 640px;
       width: 100%;
-      background: #ffffff;
-      border: 1px solid #d4d8cf;
+      background: var(--plate);
+      border: 1px solid var(--line);
+      border-radius: 16px;
       padding: 32px;
-      box-sizing: border-box;
+      box-shadow: 0 8px 30px rgba(20, 25, 30, 0.05);
     }
-    h1 { margin: 0 0 8px; font-size: 24px; }
-    .subtitle { margin: 0 0 24px; color: #475259; line-height: 1.6; font-size: 15px; }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14.5px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--ground);
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
     .app {
-      padding: 20px 0;
-      border-top: 1px solid #e4e7e0;
+      padding: 22px 0;
+      border-top: 1px solid var(--line-soft);
     }
-    .app:last-child { padding-bottom: 0; }
-    h2 { margin: 0 0 6px; font-size: 18px; }
-    .app p { margin: 0 0 14px; color: #475259; line-height: 1.6; font-size: 14px; }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; }
-    a {
-      display: inline-block;
+
+    .app-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .app-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      display: block;
+      box-shadow: 0 2px 8px rgba(20, 25, 30, 0.12);
+    }
+
+    .app-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .app-desc {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-left: 58px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       padding: 9px 15px;
+      border-radius: 9px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 14px;
-      border: 1px solid #14191e;
-      color: #14191e;
+      font-size: 13.5px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      background: var(--plate);
+      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
     }
-    a.primary { background: #14191e; color: #f5f6f3; }
+
+    .btn:hover {
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .btn.primary {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn.primary:hover {
+      background: #27313a;
+    }
+
+    .policy-link {
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--subtle);
+      text-decoration: none;
+      padding: 4px 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .policy-link:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .footer {
+      margin-top: 6px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+
+    .footer a {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .footer a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 24px 20px; }
+      .actions { padding-left: 0; }
+      .policy-link { margin-left: 0; width: 100%; margin-top: 2px; }
+    }
   </style>
 </head>
 <body>
   <main class="card">
-    <h1>WindyFlow Apps</h1>
-    <p class="subtitle">WindyFlow 앱 공식 안내 페이지 및 개인정보처리방침 호스팅 페이지입니다.</p>
+    <header class="top-bar">
+      <div>
+        <div class="eyebrow">ANDROID DEVELOPER</div>
+        <h1>WindyFlow Apps</h1>
+        <p class="subtitle">
+          <span data-copy="en">Focused, privacy-minded native Android apps crafted by WindyFlow.</span>
+          <span data-copy="ko">WindyFlow에서 만든 가볍고 깔끔한 Android 네이티브 앱을 소개합니다.</span>
+        </p>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="false">KO</button>
+      </div>
+    </header>
 
     <section class="app">
-      <h2>별빛라디오 (Starlight Radio)</h2>
-      <p>실시간 낮·밤 3D 지구본을 돌려 전 세계 인터넷 라디오를 감상하고 여권 스탬프를 모으는 글로벌 라디오 앱입니다.</p>
-      <div class="links">
-        <a class="primary" href="radio-traveler-pages/">별빛라디오 안내</a>
-        <a href="https://play.google.com/store/apps/details?id=com.windyflow.starlight" target="_blank" rel="noopener">Google Play</a>
-        <a href="radio-traveler-pages/privacy.html">개인정보처리방침 (Privacy Policy)</a>
+      <div class="app-head">
+        <svg class="app-icon" viewBox="0 0 108 108" aria-hidden="true">
+          <rect width="108" height="108" rx="24" fill="#0f172a" />
+          <circle cx="54" cy="58" r="27" fill="none" stroke="#6ee7b7" stroke-width="3.5" />
+          <ellipse cx="54" cy="58" rx="13" ry="27" fill="none" stroke="#a7f3d0" stroke-width="2.2" />
+          <line x1="27" y1="58" x2="81" y2="58" stroke="#a7f3d0" stroke-width="2.2" />
+          <path d="M36,26 A24,24 0 0 1 72,26" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M43,32 A14,14 0 0 1 65,32" fill="none" stroke="#fcd34d" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <div>
+          <div class="app-title-row">
+            <h2>
+              <span data-copy="en">Starlight Radio</span>
+              <span data-copy="ko">별빛라디오</span>
+            </h2>
+            <span class="badge">Music &amp; Audio</span>
+          </div>
+          <p class="app-desc">
+            <span data-copy="en">Spin a live day/night 3D Earth to tune into global internet radio stations and collect World Radio Passport stamps.</span>
+            <span data-copy="ko">실시간 낮·밤 3D 지구본을 돌려 전 세계 인터넷 라디오를 감상하고 여권 스탬프를 모으는 글로벌 라디오 앱입니다.</span>
+          </p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.windyflow.starlight" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l16.5-9.5L4 2.5z"/></svg>
+          <span>Google Play</span>
+        </a>
+        <a class="btn" id="starlightGuide" href="radio-traveler-pages/">
+          <span data-copy="en">Overview</span>
+          <span data-copy="ko">앱 안내</span>
+        </a>
+        <a class="policy-link" id="starlightPrivacy" href="radio-traveler-pages/privacy.html">
+          <span data-copy="en">Privacy Policy</span>
+          <span data-copy="ko">개인정보처리방침</span>
+        </a>
       </div>
     </section>
 
     <section class="app">
-      <h2>스마트글래스 스캐너 (SmartGlass Scanner)</h2>
-      <p>스마트글래스 스캐너 공식 안내 페이지 및 개인정보처리방침입니다.</p>
-      <div class="links">
-        <a class="primary" href="smartglass-scanner/">스마트글래스 스캐너 안내</a>
-        <a href="https://play.google.com/store/apps/details?id=com.windyflow.smartglassscanner" target="_blank" rel="noopener">Google Play</a>
-        <a href="smartglass-scanner/privacy.html">개인정보처리방침 (Privacy Policy)</a>
+      <div class="app-head">
+        <svg class="app-icon" viewBox="0 0 108 108" aria-hidden="true">
+          <rect width="108" height="108" rx="24" fill="#14191e" />
+          <circle cx="54" cy="54" r="30" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2.5" />
+          <circle cx="54" cy="54" r="18" fill="none" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="2.5" />
+          <rect x="26" y="45" width="22" height="16" rx="6" fill="none" stroke="#f8fafc" stroke-width="3.5" />
+          <rect x="60" y="45" width="22" height="16" rx="6" fill="none" stroke="#f8fafc" stroke-width="3.5" />
+          <line x1="48" y1="53" x2="60" y2="53" stroke="#f8fafc" stroke-width="3.5" />
+        </svg>
+        <div>
+          <div class="app-title-row">
+            <h2>
+              <span data-copy="en">SmartGlass Scanner</span>
+              <span data-copy="ko">스마트글래스 스캐너</span>
+            </h2>
+            <span class="badge">Tools · BLE</span>
+          </div>
+          <p class="app-desc">
+            <span data-copy="en">On-device BLE scanner that detects nearby smart glasses locally without location permission (Android 12+).</span>
+            <span data-copy="ko">위치 권한 없이(Android 12+) 주변 스마트글래스의 BLE 광고 신호를 기기 내부에서만 탐지하는 온디바이스 스캐너 앱입니다.</span>
+          </p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.windyflow.smartglassscanner" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l16.5-9.5L4 2.5z"/></svg>
+          <span>Google Play</span>
+        </a>
+        <a class="btn" href="smartglass-scanner/">
+          <span data-copy="en">Overview</span>
+          <span data-copy="ko">앱 안내</span>
+        </a>
+        <a class="policy-link" href="smartglass-scanner/privacy.html">
+          <span data-copy="en">Privacy Policy</span>
+          <span data-copy="ko">개인정보처리방침</span>
+        </a>
       </div>
     </section>
+
+    <footer class="footer">
+      <span>© WindyFlow</span>
+      <a href="mailto:yusu.kang@gmail.com">yusu.kang@gmail.com</a>
+    </footer>
   </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btns = document.querySelectorAll('[data-set-lang]');
+      var starlightGuide = document.getElementById('starlightGuide');
+      var starlightPrivacy = document.getElementById('starlightPrivacy');
+
+      function setLang(lang) {
+        var next = lang === 'ko' ? 'ko' : 'en';
+        root.setAttribute('data-lang', next);
+        root.setAttribute('lang', next);
+        btns.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === next ? 'true' : 'false');
+        });
+        starlightGuide.href = next === 'ko' ? 'radio-traveler-pages/#ko' : 'radio-traveler-pages/#en';
+        starlightPrivacy.href = next === 'ko' ? 'radio-traveler-pages/privacy.html#ko' : 'radio-traveler-pages/privacy.html';
+      }
+
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          setLang(b.getAttribute('data-set-lang'));
+        });
+      });
+
+      var isExplicitEn = window.location.hash === '#en' || window.location.search.indexOf('lang=en') !== -1;
+      var isKoBrowser = navigator.language && navigator.language.toLowerCase().indexOf('ko') === 0;
+      var initial = !isExplicitEn && (window.location.hash === '#ko' || window.location.search.indexOf('lang=ko') !== -1 || isKoBrowser) ? 'ko' : 'en';
+      setLang(initial);
+    })();
+  </script>
 </body>
 </html>
