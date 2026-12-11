@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>WindyFlow Apps</title>
-  <meta name="description" content="Native Android apps crafted by WindyFlow — Aura3, SnapRun, Starlight Radio, and SmartGlass Scanner." />
+  <meta name="description" content="Local-first Android &amp; Windows apps crafted by WindyFlow — Windy ASR, Aura3, SnapRun, Starlight Radio, and SmartGlass Scanner." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -256,11 +256,11 @@
   <main class="card">
     <header class="top-bar">
       <div>
-        <div class="eyebrow">ANDROID DEVELOPER</div>
+        <div class="eyebrow">ANDROID &amp; DESKTOP APPS</div>
         <h1>WindyFlow Apps</h1>
         <p class="subtitle">
-          <span data-copy="en">Focused, privacy-minded native Android apps crafted by WindyFlow.</span>
-          <span data-copy="ko">WindyFlow에서 만든 가볍고 깔끔한 Android 네이티브 앱을 소개합니다.</span>
+          <span data-copy="en">Focused, privacy-minded local native apps crafted by WindyFlow.</span>
+          <span data-copy="ko">WindyFlow에서 만든 가볍고 깔끔한 Android 및 Windows 로컬 네이티브 앱을 소개합니다.</span>
         </p>
       </div>
       <div class="lang-switch" role="group" aria-label="Language">
@@ -268,6 +268,55 @@
         <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="false">KO</button>
       </div>
     </header>
+
+    <section class="app">
+      <div class="app-head">
+        <svg class="app-icon" viewBox="0 0 108 108" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="windyAsrBg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#111922" />
+              <stop offset="100%" stop-color="#0b1117" />
+            </linearGradient>
+          </defs>
+          <rect width="108" height="108" rx="24" fill="url(#windyAsrBg)" />
+          <rect x="20" y="69" width="68" height="16" rx="6" fill="#1ac2b3" fill-opacity="0.18" stroke="#1ac2b3" stroke-opacity="0.65" stroke-width="2" />
+          <line x1="30" y1="77" x2="64" y2="77" stroke="#e2f8f5" stroke-width="3.2" stroke-linecap="round" />
+          <line x1="71" y1="77" x2="78" y2="77" stroke="#1ac2b3" stroke-width="3.2" stroke-linecap="round" />
+          <rect x="26" y="42" width="6" height="16" rx="3" fill="#1ac2b3" fill-opacity="0.55" />
+          <rect x="38" y="32" width="6" height="26" rx="3" fill="#1ac2b3" fill-opacity="0.82" />
+          <rect x="51" y="23" width="6" height="35" rx="3" fill="#2dd4bf" />
+          <rect x="64" y="34" width="6" height="24" rx="3" fill="#1ac2b3" fill-opacity="0.82" />
+          <rect x="76" y="44" width="6" height="14" rx="3" fill="#1ac2b3" fill-opacity="0.55" />
+        </svg>
+        <div>
+          <div class="app-title-row">
+            <h2>
+              <span data-copy="en">Windy ASR</span>
+              <span data-copy="ko">Windy ASR</span>
+            </h2>
+            <span class="badge">Windows · Local AI · Rust</span>
+          </div>
+          <p class="app-desc">
+            <span data-copy="en">100% local real-time speech-to-text (Cohere Transcribe 2.0) &amp; live translation (Ollama) for Windows, with a floating subtitle overlay and synchronized .wav / .txt / .srt recording.</span>
+            <span data-copy="ko">Cohere Transcribe 2.0과 Ollama로 100% 로컬에서 동작하는 Windows 실시간 음성 인식·번역 앱. 반투명 자막 오버레이와 .wav / .txt / .srt 동시 녹음을 지원합니다.</span>
+          </p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/yusulike/windy-asr-rust" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.02c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="btn" id="windyAsrGuide" href="windy-asr/">
+          <span data-copy="en">Overview</span>
+          <span data-copy="ko">앱 안내</span>
+        </a>
+        <a class="policy-link" href="https://youtu.be/GhOZ5OPtIqI" target="_blank" rel="noopener">
+          <span data-copy="en">Demo Video ↗</span>
+          <span data-copy="ko">데모 영상 ↗</span>
+        </a>
+      </div>
+    </section>
 
     <section class="app">
       <div class="app-head">
@@ -442,6 +491,7 @@
     (function () {
       var root = document.documentElement;
       var btns = document.querySelectorAll('[data-set-lang]');
+      var windyAsrGuide = document.getElementById('windyAsrGuide');
       var starlightGuide = document.getElementById('starlightGuide');
       var starlightPrivacy = document.getElementById('starlightPrivacy');
       var snaprunPrivacy = document.getElementById('snaprunPrivacy');
@@ -454,6 +504,7 @@
         btns.forEach(function (b) {
           b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === next ? 'true' : 'false');
         });
+        windyAsrGuide.href = next === 'ko' ? 'windy-asr/#ko' : 'windy-asr/#en';
         starlightGuide.href = next === 'ko' ? 'radio-traveler-pages/#ko' : 'radio-traveler-pages/#en';
         starlightPrivacy.href = next === 'ko' ? 'radio-traveler-pages/privacy.html#ko' : 'radio-traveler-pages/privacy.html';
         snaprunPrivacy.href = next === 'ko' ? 'snaprun-pages/privacy.html#ko' : 'snaprun-pages/privacy.html';
