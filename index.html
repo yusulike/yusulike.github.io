@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>WindyFlow Apps</title>
-  <meta name="description" content="Local-first Android &amp; Windows apps crafted by WindyFlow — Windy ASR, Aura3, SnapRun, Starlight Radio, and SmartGlass Scanner, and 숲속 정자 장기." />
+  <meta name="description" content="Local-first Android &amp; Windows apps crafted by WindyFlow — Windy Voice Note, Windy ASR, Aura3, SnapRun, Starlight Radio, SmartGlass Scanner, and 숲속 정자 장기." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -272,6 +272,47 @@
     <section class="app">
       <div class="app-head">
         <svg class="app-icon" viewBox="0 0 108 108" fill="none" aria-hidden="true">
+          <rect width="108" height="108" rx="24" fill="#090D0C" />
+          <rect x="24" y="42" width="7" height="24" rx="3.5" fill="#4DE2B3" fill-opacity="0.7" />
+          <rect x="36" y="29" width="7" height="50" rx="3.5" fill="#4DE2B3" />
+          <rect x="48" y="38" width="7" height="32" rx="3.5" fill="#4DE2B3" fill-opacity="0.85" />
+          <rect x="64" y="36" width="22" height="8" rx="4" fill="#F2F7F5" />
+          <rect x="64" y="50" width="18" height="8" rx="4" fill="#F2F7F5" />
+          <rect x="64" y="64" width="14" height="8" rx="4" fill="#34D399" />
+        </svg>
+        <div>
+          <div class="app-title-row">
+            <h2>
+              <span data-copy="en">Windy Voice Note</span>
+              <span data-copy="ko">윈디 음성 노트</span>
+            </h2>
+            <span class="badge">Android · On-Device AI</span>
+          </div>
+          <p class="app-desc">
+            <span data-copy="en">Local speech-to-text (STT), real-time translation, face-to-face interpreter mode, and speaker labels with no account required and no cloud audio uploads.</span>
+            <span data-copy="ko">로컬 기반 실시간 음성 텍스트 변환(STT), 번역, 대면 통역, 화자 분리 노트 앱. 회원가입 없이 기기 안에서 안전하게 동작합니다.</span>
+          </p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.windyflow.voicenote" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l16.5-9.5L4 2.5z"/></svg>
+          <span>Google Play</span>
+        </a>
+        <a class="btn" id="windyVoiceNoteGuide" href="windy-voice-note/">
+          <span data-copy="en">Overview</span>
+          <span data-copy="ko">앱 안내</span>
+        </a>
+        <a class="policy-link" id="windyVoiceNotePrivacy" href="windy-voice-note/privacy.html">
+          <span data-copy="en">Privacy Policy</span>
+          <span data-copy="ko">개인정보처리방침</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="app">
+      <div class="app-head">
+        <svg class="app-icon" viewBox="0 0 108 108" fill="none" aria-hidden="true">
           <defs>
             <linearGradient id="windyAsrBg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#111922" />
@@ -528,6 +569,8 @@
     (function () {
       var root = document.documentElement;
       var btns = document.querySelectorAll('[data-set-lang]');
+      var windyVoiceNoteGuide = document.getElementById('windyVoiceNoteGuide');
+      var windyVoiceNotePrivacy = document.getElementById('windyVoiceNotePrivacy');
       var windyAsrGuide = document.getElementById('windyAsrGuide');
       var starlightGuide = document.getElementById('starlightGuide');
       var starlightPrivacy = document.getElementById('starlightPrivacy');
@@ -541,6 +584,8 @@
         btns.forEach(function (b) {
           b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === next ? 'true' : 'false');
         });
+        windyVoiceNoteGuide.href = next === 'ko' ? 'windy-voice-note/#ko' : 'windy-voice-note/#en';
+        windyVoiceNotePrivacy.href = next === 'ko' ? 'windy-voice-note/privacy.html#ko' : 'windy-voice-note/privacy.html';
         windyAsrGuide.href = next === 'ko' ? 'windy-asr/#ko' : 'windy-asr/#en';
         starlightGuide.href = next === 'ko' ? 'radio-traveler-pages/#ko' : 'radio-traveler-pages/#en';
         starlightPrivacy.href = next === 'ko' ? 'radio-traveler-pages/privacy.html#ko' : 'radio-traveler-pages/privacy.html';
